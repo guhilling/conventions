@@ -46,6 +46,7 @@ and [TaskFest's](https://github.com/guhilling/ai-assisted-todolist/blob/main/doc
 | | Name | Value | For | On white | On near-black |
 | --- | --- | --- | --- | --- | --- |
 | ![#f28b4b](swatches/logo-dot.svg) | `logo-dot` | `#f28b4b` | The dot in the logo, on light backgrounds. | 2.5:1 | 7.7:1 |
+| ![#be510e](swatches/logo-dot-dark.svg) | `logo-dot-dark` | `#be510e` | The logo's dot, just darker (same hue and saturation): orange text, and the edge of an orange surface, on light backgrounds. | 4.8:1 | 3.9:1 |
 
 ### Green
 
