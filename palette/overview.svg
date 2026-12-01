@@ -33,6 +33,9 @@
 <rect x="150.5" y="202.5" width="119" height="47" rx="4" fill="#f28b4b" stroke="#888888"/>
 <text x="150" y="268" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#111111">logo-dot</text>
 <text x="150" y="284" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#111111">#f28b4b</text>
+<rect x="280.5" y="202.5" width="119" height="47" rx="4" fill="#be510e" stroke="#888888"/>
+<text x="280" y="268" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#111111">logo-dot-dark</text>
+<text x="280" y="284" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#111111">#be510e</text>
 <text x="16" y="326" font-size="15" font-weight="600" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#111111">Green</text>
 <rect x="150.5" y="298.5" width="119" height="47" rx="4" fill="#7eae2a" stroke="#888888"/>
 <text x="150" y="364" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#111111">logo-green</text>

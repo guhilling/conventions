@@ -22,6 +22,7 @@ USES = {
     "logo-blue": "The logo's blue: links, accents and buttons on light backgrounds.",
     "light-blue": "Links, accents and buttons on dark backgrounds.",
     "logo-dot": "The dot in the logo, on light backgrounds.",
+    "logo-dot-dark": "The logo's dot, just darker (same hue and saturation): orange text, and the edge of an orange surface, on light backgrounds.",
     "red": "Errors on light backgrounds.",
     "light-red": "Errors on dark backgrounds.",
     "pale-red": "The light red, just lighter (same hue and saturation): errors on dark grey surfaces.",
