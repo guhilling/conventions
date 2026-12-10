@@ -30,10 +30,8 @@ USES = {
     "light-grey": "Quiet surfaces and lines on light backgrounds; text on dark ones.",
     "mid-grey": "Secondary text on dark backgrounds.",
     "grey": "Secondary text on light backgrounds; the edge of a form field.",
-    "dark-grey": "Quiet surfaces and lines on dark backgrounds. Being replaced by charcoal.",
-    "charcoal": "Quiet surfaces and lines on dark backgrounds, set apart from black (1.8:1). Replaces dark-grey.",
-    "near-black": "Text on light backgrounds; dark backgrounds. Being replaced by black.",
-    "black": "Text on light backgrounds; dark backgrounds; shadows and backdrops, with transparency. Replaces near-black.",
+    "charcoal": "Quiet surfaces and lines on dark backgrounds, set apart from black (1.8:1).",
+    "black": "Text on light backgrounds; dark backgrounds; shadows and backdrops, with transparency.",
 }
 
 
@@ -90,7 +88,7 @@ def overview(palette):
     rows = groups(palette)
     w = label + column * max(len(names) for names in rows.values()) + 10
     h = row * len(rows) + 10
-    text = 'font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#111111"'
+    text = 'font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000"'
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">',
              f'<rect width="{w}" height="{h}" fill="#ffffff"/>']
     for i, (heading, names) in enumerate(rows.items()):
@@ -109,12 +107,12 @@ def table(palette):
     """A table for each group, with a swatch in front of each colour."""
     tables = []
     for heading, names in groups(palette).items():
-        rows = [f"### {heading}", "", "| | Name | Value | For | On white | On near-black |",
+        rows = [f"### {heading}", "", "| | Name | Value | For | On white | On black |",
                 "| --- | --- | --- | --- | --- | --- |"]
         for name in names:
             value = palette[name]
             rows.append(f"| ![{value}](swatches/{name}.svg) | `{name}` | `{value}` | {USES[name]} "
-                        f"| {contrast(value, palette['white'])}:1 | {contrast(value, palette['near-black'])}:1 |")
+                        f"| {contrast(value, palette['white'])}:1 | {contrast(value, palette['black'])}:1 |")
         tables.append("\n".join(rows))
     return "\n\n".join(tables)
 
