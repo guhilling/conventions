@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="940" height="490" viewBox="0 0 940 490">
-<rect width="940" height="490" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="490" viewBox="0 0 1200 490">
+<rect width="1200" height="490" fill="#ffffff"/>
 <text x="16" y="38" font-size="15" font-weight="600" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#111111">White and greys</text>
 <rect x="150.5" y="10.5" width="119" height="47" rx="4" fill="#ffffff" stroke="#888888"/>
 <text x="150" y="76" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#111111">white</text>
@@ -13,12 +13,18 @@
 <rect x="540.5" y="10.5" width="119" height="47" rx="4" fill="#656565" stroke="#888888"/>
 <text x="540" y="76" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#111111">grey</text>
 <text x="540" y="92" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#111111">#656565</text>
-<rect x="670.5" y="10.5" width="119" height="47" rx="4" fill="#2d2d2d" stroke="#888888"/>
-<text x="670" y="76" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#111111">dark-grey</text>
-<text x="670" y="92" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#111111">#2d2d2d</text>
-<rect x="800.5" y="10.5" width="119" height="47" rx="4" fill="#111111" stroke="#888888"/>
-<text x="800" y="76" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#111111">near-black</text>
-<text x="800" y="92" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#111111">#111111</text>
+<rect x="670.5" y="10.5" width="119" height="47" rx="4" fill="#383838" stroke="#888888"/>
+<text x="670" y="76" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#111111">charcoal</text>
+<text x="670" y="92" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#111111">#383838</text>
+<rect x="800.5" y="10.5" width="119" height="47" rx="4" fill="#2d2d2d" stroke="#888888"/>
+<text x="800" y="76" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#111111">dark-grey</text>
+<text x="800" y="92" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#111111">#2d2d2d</text>
+<rect x="930.5" y="10.5" width="119" height="47" rx="4" fill="#111111" stroke="#888888"/>
+<text x="930" y="76" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#111111">near-black</text>
+<text x="930" y="92" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#111111">#111111</text>
+<rect x="1060.5" y="10.5" width="119" height="47" rx="4" fill="#000000" stroke="#888888"/>
+<text x="1060" y="76" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#111111">black</text>
+<text x="1060" y="92" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#111111">#000000</text>
 <text x="16" y="134" font-size="15" font-weight="600" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#111111">Red</text>
 <rect x="150.5" y="106.5" width="119" height="47" rx="4" fill="#f3685e" stroke="#888888"/>
 <text x="150" y="172" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#111111">pale-red</text>

@@ -13,5 +13,7 @@
   "mid-grey": "#a9a9a9",
   "grey": "#656565",
   "dark-grey": "#2d2d2d",
-  "near-black": "#111111"
+  "charcoal": "#383838",
+  "near-black": "#111111",
+  "black": "#000000"
 }

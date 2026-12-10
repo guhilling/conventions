@@ -30,8 +30,10 @@ USES = {
     "light-grey": "Quiet surfaces and lines on light backgrounds; text on dark ones.",
     "mid-grey": "Secondary text on dark backgrounds.",
     "grey": "Secondary text on light backgrounds; the edge of a form field.",
-    "dark-grey": "Quiet surfaces and lines on dark backgrounds.",
-    "near-black": "Text on light backgrounds; dark backgrounds. There is no pure black.",
+    "dark-grey": "Quiet surfaces and lines on dark backgrounds. Being replaced by charcoal.",
+    "charcoal": "Quiet surfaces and lines on dark backgrounds, set apart from black (1.8:1). Replaces dark-grey.",
+    "near-black": "Text on light backgrounds; dark backgrounds. Being replaced by black.",
+    "black": "Text on light backgrounds; dark backgrounds; shadows and backdrops, with transparency. Replaces near-black.",
 }
 
 
