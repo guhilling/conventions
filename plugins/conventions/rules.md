@@ -57,6 +57,19 @@ slows things down.
   expected, because it can be run directly from the Mend dashboard, so never
   remove it as leftover setup debris.
 
+## HTML pages
+
+These hold for every site and every generated page (reports, documentation).
+
+- **The layout follows the window**: no greatest width for the page, its boxes, its tables or its
+  grids of cards. Only running text has one, because long lines are hard to read.
+- **A table never scrolls sideways while the window has room for it.** Check a page at 1280, 1920
+  and 2560 pixels.
+- Colours come from the roles in [design](https://github.com/guhilling/design)'s `themes.css`
+  (`--color-<role>`), the layout from its `layout.css`, instead of values of the page's own. The
+  theme is `hilling` unless the repository's `CLAUDE.md` names another. A page that must work
+  without a network carries a copy, with the tag it came from.
+
 ## Issues
 
 - A piece of work Claude should finish without a conversation first is written with the
