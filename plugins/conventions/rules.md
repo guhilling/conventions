@@ -85,15 +85,16 @@ These hold for every site and every generated page (reports, documentation).
   becomes a question and the run stops there, which is right — but most decisions do not need
   Gunnar, and saying so is what lets a story be finished in one go.
 - Anything that is neither a story nor an epic — a bug, a question, a note to self — uses the blank form.
-- **Every open issue carries a priority, in two places kept in step**: a label —
-  `priority: 1 now` (next up, at most two or three), `priority: 2 next` (after that) or
-  `priority: 3 later` (wanted, not soon) — and the same value in the *Priority* field of the
-  repository's GitHub project, which its `CLAUDE.md` names, whose table is grouped by
-  it and ordered by hand within each group. The label is what an issue list shows and filters
-  on; the project is the one place with a real order. A new issue gets both when it is opened
-  (`gh project item-add <number> --owner guhilling --url …`, then `item-edit --field Priority`) —
-  Gunnar's call if the priority is not obvious, so ask. "Work on the next issue" means the top
-  of the project's first group.
+- **A priority is a label, and only a label**: `priority: 1 now` (next up, at most two or three),
+  `priority: 2 next` (after that) or `priority: 3 later` (wanted, not soon). An open issue without
+  one has not been looked at yet. Set it when opening the issue; it is Gunnar's call if it is not
+  obvious, so ask. A GitHub project's own *Priority* field is no longer used. "Work on the next
+  issue" means the top `priority: 1 now` issue in the project the repository's `CLAUDE.md` names,
+  which keeps the order by hand, or the oldest one where there is no project.
+- **`needs: Gunnar`, `needs: others` and `needs: time`** say what an issue waits for. Set the label in the
+  step that leaves the issue waiting, with a comment saying for what, and remove it when the wait
+  is over. `standing` marks a permanent topic, such as Renovate's Dependency Dashboard; it gets no
+  priority.
 
 ## Development methodology
 

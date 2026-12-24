@@ -39,6 +39,18 @@ where it is becoming themes the sites can switch
 ([design#1](https://github.com/guhilling/design/issues/1)). The last tag with `palette/` here is
 v2.3.0.
 
+## Labels
+
+[`labels/labels.toml`](labels/labels.toml) defines the issue labels the repositories share: type
+(`epic`, `story`, `bug`, `standing`), priority, and what an issue waits for (`needs: …`).
+`sync_labels.py` creates missing ones and corrects names, colours and descriptions. It deletes nothing, and
+without `--apply` it only shows what it would do:
+
+```sh
+labels/sync_labels.py guhilling/design
+labels/sync_labels.py --apply --without "needs: Gunnar" guhilling/ubi-tools
+```
+
 ## Renovate preset
 
 `default.json` is the Renovate policy the repositories share: weekly pull requests before 6am on

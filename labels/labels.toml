@@ -1,0 +1,52 @@
+# The issue labels Gunnar's repositories share. sync_labels.py brings a repository in line with it.
+# A repository may have labels of its own besides these.
+
+[[label]]
+name = "epic"
+color = "5319E7"
+description = "A goal too large for one story; investigated, then split into stories"
+
+[[label]]
+name = "story"
+color = "0E8A16"
+description = "A piece of work shaped so it can be finished without a conversation first"
+
+[[label]]
+name = "bug"
+color = "d73a4a"
+description = "Something isn't working"
+
+[[label]]
+name = "standing"
+color = "cecece"
+description = "A permanent topic, not a task: never finishes, never closes"
+
+[[label]]
+name = "priority: 1 now"
+color = "B60205"
+description = "Next up: at most two or three issues"
+
+[[label]]
+name = "priority: 2 next"
+color = "FBCA04"
+description = "After that, roughly in order"
+
+[[label]]
+name = "priority: 3 later"
+color = "C5DEF5"
+description = "Wanted, but not soon"
+
+[[label]]
+name = "needs: Gunnar"
+color = "f28b4b"
+description = "The next step is Gunnar's: a decision, an answer or material"
+
+[[label]]
+name = "needs: others"
+color = "ffc19f"
+description = "Waiting on someone outside: a lawyer, an authority, a supplier, a repair"
+
+[[label]]
+name = "needs: time"
+color = "ffe9de"
+description = "Waiting on a date or an event, not on a person"
