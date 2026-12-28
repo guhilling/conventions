@@ -64,7 +64,8 @@ jobs:
   Gunnar first; customers' code never goes there.
 - **They** have no tools and get no secrets. What they write cannot mention people, link or embed anything.
 - **Forks** get no secret from GitHub, so nothing happens there. Never use `pull_request_target` to change that.
-- **The models** are chosen in `second_review.py`; `models` names others. A provider dearer than its `max_price` is not used.
+- **The models:** DeepSeek V4.1 Flash (1214) for now, as it costs least; chosen in `second_review.py`. `models` names others,
+  such as `openai/gpt-6.2-sol` or `openai/gpt-6-luna`. A provider dearer than its `max_price` is not used.
   Give the key a monthly limit at OpenRouter all the same.
 
 On a branch, before there is a pull request:
