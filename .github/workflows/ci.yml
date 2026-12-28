@@ -43,6 +43,14 @@ jobs:
       - name: It did fail
         run: test "${{ steps.dead.outcome }}" = failure
 
+  second-review:
+    name: second-review
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Unit tests
+        run: python3 -m unittest discover -s second-review -v
+
   labels:
     name: labels
     runs-on: ubuntu-26.04

@@ -32,6 +32,48 @@ To run it locally, from anywhere inside the repository:
 curl -fsSL https://raw.githubusercontent.com/guhilling/conventions/v1.0.0/check-doc-references/check_doc_references.py | python3 - --exclude doc/api/
 ```
 
+## second-review
+
+A GitHub Action that has a pull request read by models of other makers than Claude's, through
+[OpenRouter](https://openrouter.ai), and writes what they find as one comment. It is a hint, not a gate: do not make it a
+required check.
+
+```yaml
+on:
+  pull_request:
+    types: [opened, ready_for_review]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  second-review:
+    if: ${{ !github.event.pull_request.draft && github.event.pull_request.user.login != 'renovate[bot]' }}
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: guhilling/conventions/second-review@<commit sha> # vX.Y.Z
+        with:
+          openrouter-api-key: ${{ secrets.OPENROUTER_API_KEY }}
+```
+
+- **What leaves the repository:** the change with 25 lines around it, and `CLAUDE.md` as it is on the base branch. Only
+  providers that keep nothing and train on nothing are used (`zdr`, `data_collection: deny`). For private repositories, ask
+  Gunnar first; customers' code never goes there.
+- **They** have no tools and get no secrets. What they write cannot mention people, link or embed anything.
+- **Forks** get no secret from GitHub, so nothing happens there. Never use `pull_request_target` to change that.
+- **The models:** DeepSeek V4.1 Flash (1214) for now, as it costs least; chosen in `second_review.py`. `models` names others,
+  such as `openai/gpt-6.2-sol` or `openai/gpt-6-luna`. A provider dearer than its `max_price` is not used.
+  Give the key a monthly limit at OpenRouter all the same.
+
+On a branch, before there is a pull request:
+
+```sh
+OPENROUTER_API_KEY=… second-review/second_review.py --base origin/main
+```
+
 ## The palette
 
 Moved to [guhilling/design](https://github.com/guhilling/design) on 2026-12-11, with its history,
