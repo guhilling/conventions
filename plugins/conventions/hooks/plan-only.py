@@ -4,8 +4,9 @@ A Claude Code PreToolUse hook that refuses Bash commands changing the AWS infras
 
 Gunnar runs every `tofu apply` himself; Claude may plan, validate and read state, nothing more
 (hilling-it-website: CLAUDE.md, #6). This refuses OpenTofu or Terraform, directly or through
-deployment/aws-tofu/tofu.sh, with a subcommand that changes infrastructure or its state. It matches
-text, not the shell's grammar, on purpose. Exit status 2 blocks the call and shows Claude why.
+deployment/aws-tofu/tofu.sh or Gunnar's `infra PROJECT ROOT COMMAND`, with a subcommand that
+changes infrastructure or its state. It matches text, not the shell's grammar, on purpose. Exit
+status 2 blocks the call and shows Claude why.
 
 TaskFest's `env.sh up`, `down` and `account` apply too, each after showing its plan. Those are not
 refused but put to Gunnar, who confirms each one (his decision on ai-assisted-todolist#470).
@@ -30,6 +31,9 @@ CHANGING = (r"apply|destroy|import|taint|untaint|force-unlock|test|refresh"
 # The tool, then anything on the same simple command, then a changing subcommand that is a word
 # of its own, so `tofu plan -destroy` (a flag) stays a plan.
 PATTERN = re.compile(r"\b(?:tofu|terraform|tofu\.sh)\b[^\n;&|]*?(?<![-\w])(?:" + CHANGING + r")\b")
+# Gunnar's own command around OpenTofu (chez-gunnar). `infra` is also a common word and folder name, so only its form
+# counts: two words, the project and the root, before the subcommand.
+INFRA = re.compile(r"(?<![-\w])infra(?:\s+[^\s;&|]+){2}\s[^\n;&|]*?(?<![-\w])(?:" + CHANGING + r")\b")
 
 
 # env.sh's commands that apply, after its options (`-y`, `--yes`).
@@ -109,7 +113,8 @@ def runnable(command):
 
 def changes_infrastructure(command):
     """Whether `command` would run OpenTofu or Terraform to change infrastructure or its state."""
-    return PATTERN.search(runnable(command)) is not None
+    text = runnable(command)
+    return PATTERN.search(text) is not None or INFRA.search(text) is not None
 
 
 def lifecycle(command):
