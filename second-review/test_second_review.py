@@ -19,9 +19,29 @@ def answer(findings, **more):
 
 class Answers(unittest.TestCase):
     def test_puts_the_worst_first_and_reads_the_cost(self):
-        findings, cost = s.read(answer([{**FINDING, "severity": "low"}, FINDING]))
-        self.assertEqual([x["severity"] for x in findings], ["high", "low"])
-        self.assertEqual(cost, 0.02)
+        with mock.patch.object(s, "ask", lambda *_: answer([{**FINDING, "severity": "low"}, FINDING])):
+            result = s.review("m", "", "diff", "key")
+        self.assertEqual([x["severity"] for x in result["findings"]], ["high", "low"])
+        self.assertEqual(result["cost"], 0.02)
+
+    def test_asks_again_to_think_less_when_the_answer_broke_off(self):
+        cut = answer([])
+        cut["choices"][0] = {"finish_reason": "length", "message": {"content": None}}
+        efforts = []
+        def ask(*args):
+            efforts.append(args[-1])
+            return cut if args[-1] == "high" else answer([FINDING])
+        with mock.patch.object(s, "ask", ask):
+            result = s.review("m", "", "diff", "key")
+        self.assertEqual((efforts, result["findings"], result["cost"]), (["high", "low"], [FINDING], 0.04))
+
+    def test_a_failure_shows_what_it_cost(self):
+        cut = answer([])
+        cut["choices"][0]["finish_reason"] = "length"
+        with mock.patch.object(s, "ask", lambda *_: cut):
+            text = s.report([s.review("m", "", "diff", "key")], False)
+        self.assertIn("broke off, twice", text)
+        self.assertIn("Cost: $0.040", text)
 
     def test_one_model_failing_leaves_the_other(self):
         def ask(model, *_):

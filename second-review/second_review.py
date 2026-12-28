@@ -25,6 +25,10 @@ MODELS = ("deepseek/deepseek-v4.1-flash-1214",)
 MARK = "<!-- second-review -->"
 # About 100,000 tokens; a longer change is cut, and the comment says so.
 LONGEST = 400_000
+# Thinking counts towards the answer's length, and some models think until nothing is left to answer with. Then they are
+# asked again, to think less.
+EFFORTS = ("high", "low")
+LONGEST_ANSWER = 64_000
 LEFT_OUT = (
     ":(exclude,glob)**/package-lock.json", ":(exclude,glob)**/go.sum", ":(exclude,glob)**/*.lock",
     ":(exclude,glob)**/.terraform.lock.hcl", ":(exclude,glob)**/*.svg", ":(exclude,glob)**/*.min.*",
@@ -94,7 +98,7 @@ def rules(base):
         return ""
 
 
-def ask(model, project_rules, diff, key):
+def ask(model, project_rules, diff, key, effort):
     body = {
         "model": model,
         "messages": [
@@ -102,8 +106,8 @@ def ask(model, project_rules, diff, key):
             {"role": "user", "content": f"The project's rules:\n\n{project_rules or '(none)'}\n\nThe change:\n\n{diff}"},
         ],
         "response_format": {"type": "json_schema", "json_schema": FORM},
-        "reasoning": {"effort": "high"},
-        "max_tokens": 32_000,
+        "reasoning": {"effort": effort},
+        "max_tokens": LONGEST_ANSWER,
         "provider": PROVIDER,
     }
     request = urllib.request.Request(URL, json.dumps(body).encode(), {"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
@@ -112,26 +116,32 @@ def ask(model, project_rules, diff, key):
 
 
 def read(answer):
-    """The findings, the worst first, and the cost in dollars."""
+    """The findings, the worst first."""
     if "error" in answer:
         raise ValueError(answer["error"].get("message", "unknown error"))
-    choice = answer["choices"][0]
-    if choice.get("finish_reason") == "length":
-        raise ValueError("the answer was too long and broke off")
-    findings = json.loads(choice["message"]["content"])["findings"]
+    findings = json.loads(answer["choices"][0]["message"]["content"])["findings"]
     findings.sort(key=lambda x: SEVERITIES.index(x["severity"]))
-    return findings, (answer.get("usage") or {}).get("cost") or 0
+    return findings
+
+
+def broke_off(answer):
+    return bool(answer.get("choices")) and answer["choices"][0].get("finish_reason") == "length"
 
 
 def review(model, project_rules, diff, key):
     """One model's part: its findings and cost, or what went wrong. One failing does not stop the others."""
+    cost = 0
     try:
-        findings, cost = read(ask(model, project_rules, diff, key))
-        return {"model": model, "findings": findings, "cost": cost}
+        for effort in EFFORTS:
+            answer = ask(model, project_rules, diff, key, effort)
+            cost += (answer.get("usage") or {}).get("cost") or 0
+            if not broke_off(answer):
+                return {"model": model, "findings": read(answer), "cost": cost}
+        return {"model": model, "error": "the answer was too long and broke off, twice", "cost": cost}
     except urllib.error.HTTPError as error:
-        return {"model": model, "error": f"HTTP {error.code}: {error.read(500).decode(errors='replace')}"}
+        return {"model": model, "cost": cost, "error": f"HTTP {error.code}: {error.read(500).decode(errors='replace')}"}
     except (OSError, ValueError, KeyError, IndexError, TypeError) as error:
-        return {"model": model, "error": f"{type(error).__name__}: {error}"}
+        return {"model": model, "cost": cost, "error": f"{type(error).__name__}: {error}"}
 
 
 def plain(text):
