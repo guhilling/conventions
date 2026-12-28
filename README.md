@@ -134,7 +134,8 @@ in its transcript, so the hook does not print a second one. A plugin cannot carr
     `sed -i` onto a hook). Claude's own Write and Edit onto a hook ask instead, since that is how
     a hook is changed in a pull request.
   - `plan-only.py` refuses OpenTofu or Terraform commands that change infrastructure or its state,
-    `tofu init -force-copy` and `tofu workspace select -or-create` included. TaskFest's
+    `tofu init -force-copy` and `tofu workspace select -or-create` included, also through Gunnar's
+    `infra PROJECT ROOT COMMAND`. TaskFest's
     `env.sh up`, `down` and `account`, which apply after showing their plan, ask instead. Text
     that git or the GitHub CLI only stores, such as a commit message or a pull request's body, is
     not read as a command, unless the shell would expand something in it.

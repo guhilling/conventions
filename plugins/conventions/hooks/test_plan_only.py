@@ -35,6 +35,15 @@ class RefusedTest(unittest.TestCase):
             with self.subTest(command):
                 self.assertTrue(hook.changes_infrastructure(command))
 
+    def test_the_same_through_infra(self):
+        for command in ["infra nuclides site apply", "~/bin/infra nuclides site apply -destroy",
+                        "cd x && infra hilling-it-website inwx 'apply'", "infra nuclides \\\n  site apply",
+                        "yes | infra nuclides site apply", "infra nuclides site state rm aws_s3_bucket.x",
+                        "infra nuclides site import a b", "infra nuclides site init -migrate-state",
+                        "tmux new-window 'infra nuclides site apply'", "bash -c 'infra nuclides site apply'"]:
+            with self.subTest(command):
+                self.assertTrue(hook.changes_infrastructure(command))
+
     def test_the_ways_around_it_found_on_470(self):
         for command in [# Migrating state without asking, and making a workspace by selecting it.
                         "tofu init -force-copy", "tofu workspace select -or-create other",
@@ -101,6 +110,14 @@ class AllowedTest(unittest.TestCase):
                         "tofu state list", "tofu show -json plan.bin", "tofu output",
                         "tofu workspace list", "tofu init -backend=false -input=false",
                         "git commit -m 'apply review fixes'", "grep apply README.md"]:
+            with self.subTest(command):
+                self.assertFalse(hook.changes_infrastructure(command))
+
+    def test_reading_through_infra_and_the_word_itself(self):
+        for command in ["infra", "infra nuclides site plan", "infra nuclides site output -raw x",
+                        "infra nuclides site state list", "infra nuclides site init", "cd infra && npm test",
+                        "ls infra/test", "grep apply bin/executable_infra", "python3 -m unittest tests/test_infra.py",
+                        "git commit -m 'infra nuclides site apply asks first'"]:
             with self.subTest(command):
                 self.assertFalse(hook.changes_infrastructure(command))
 
