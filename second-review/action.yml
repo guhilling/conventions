@@ -1,0 +1,23 @@
+name: Second review
+description: Comments on a pull request with a review by models of other makers, through OpenRouter
+inputs:
+  openrouter-api-key:
+    description: The key, from the repository's secrets. Without it nothing happens, and the step passes.
+    required: false
+    default: ''
+  models:
+    description: OpenRouter's names of the models, separated by spaces. Empty for the usual ones.
+    required: false
+    default: ''
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        OPENROUTER_API_KEY: ${{ inputs.openrouter-api-key }}
+        MODELS: ${{ inputs.models }}
+        GH_TOKEN: ${{ github.token }}
+        BASE: origin/${{ github.base_ref }}
+        NUMBER: ${{ github.event.pull_request.number }}
+      # -I: nothing from the repository under review is imported.
+      run: python3 -I "$GITHUB_ACTION_PATH/second_review.py" --pr "$NUMBER" --base "$BASE" ${MODELS:+--models "$MODELS"}
