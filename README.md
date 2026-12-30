@@ -94,7 +94,7 @@ Second review, verdicts:
 To find them again, in all repositories:
 
 ```sh
-gh search prs --owner guhilling --in comments "Second review, verdicts"
+gh search prs --owner guhilling --match comments "Second review, verdicts"
 ```
 
 ## The palette
