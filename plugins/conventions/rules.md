@@ -29,6 +29,9 @@ slows things down.
   not apply, and note the review's outcome in the PR. Docs-only changes, Renovate updates and
   follow-up fixes without an issue do not need one. For a particularly critical change Gunnar
   may run `/code-review ultra` himself; Claude cannot start that one.
+- **Where the `second-review` check comments on a pull request**, answer each finding before the merge, in a comment that
+  starts with `Second review, verdicts:` and has a line for each: model, title, and right, wrong or not worth fixing,
+  with the reason. The models are compared by these (README of conventions, "Comparing the models").
 - Delete a branch once its pull request is merged — locally and on `origin` —
   unless told otherwise. Because pull requests are squash-merged, a merged
   branch does not show up in `git branch --merged main`, so stale branches are

@@ -64,14 +64,37 @@ jobs:
   Gunnar first; customers' code never goes there.
 - **They** have no tools and get no secrets. What they write cannot mention people, link or embed anything.
 - **Forks** get no secret from GitHub, so nothing happens there. Never use `pull_request_target` to change that.
-- **The models:** DeepSeek V4.1 Flash (1214) for now, as it costs least; chosen in `second_review.py`. `models` names others,
-  such as `openai/gpt-6.2-sol` or `openai/gpt-6-luna`. A provider dearer than its `max_price` is not used.
+- **The models:** DeepSeek V4.1 Flash (1214) and GPT-6 Luna, chosen in `second_review.py`; leave `models` empty to get them.
+  It names others where a repository needs them. A provider dearer than the script's `max_price` is not used.
   Give the key a monthly limit at OpenRouter all the same.
 
 On a branch, before there is a pull request:
 
 ```sh
 OPENROUTER_API_KEY=… second-review/second_review.py --base origin/main
+```
+
+### Comparing the models
+
+Decided by Gunnar on 2026-12-30: DeepSeek V4.1 Flash and GPT-6 Luna both read each pull request, in every repository with
+this check, and are compared at the end of January 2027
+([#19](https://github.com/guhilling/conventions/issues/19)). Both are cheap, usually below one cent for a pull
+request, and come from different makers. If one gives no answer, as DeepSeek did on
+[nuclides#67](https://github.com/guhilling/nuclides/pull/67), the other still does. GPT-6.2 Sol is stronger but much
+dearer, and stays out.
+
+The comment on the pull request lists the findings by model. What it cannot say is whether they are right, so **each
+finding gets a verdict**, in a comment on the same pull request:
+
+```
+Second review, verdicts:
+- openai/gpt-6-luna, "title of the finding": right | wrong | not worth fixing, and why
+```
+
+To find them again, in all repositories:
+
+```sh
+gh search prs --owner guhilling --match comments "Second review, verdicts"
 ```
 
 ## The palette

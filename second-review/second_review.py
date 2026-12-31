@@ -19,9 +19,9 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 URL = "https://openrouter.ai/api/v1/chat/completions"
-# To start with, the cheap one alone. Also worth naming with --models: openai/gpt-6.2-sol (stronger, but about forty times
-# the price) and openai/gpt-6-luna (cheap, too).
-MODELS = ("deepseek/deepseek-v4.1-flash-1214",)
+# Two cheap ones of different makers, to compare them; the README says why and how. Also worth naming with --models:
+# openai/gpt-6.2-sol (stronger, but much dearer).
+MODELS = ("deepseek/deepseek-v4.1-flash-1214", "openai/gpt-6-luna")
 MARK = "<!-- second-review -->"
 # About 100,000 tokens; a longer change is cut, and the comment says so.
 LONGEST = 400_000
